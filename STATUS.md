@@ -1,12 +1,12 @@
 # Product Status
 
-Last reviewed: October 29, 2026
+Last reviewed: December 5, 2026
 
-ForgeDITA is in active beta for controlled evaluation. Completed MVP foundations and core beta API, web UI, deployment packaging, import, conformance-publication, and editor-integration work retain their accepted scope. Release-candidate acceptance remains in progress. Completed technical gates do not establish production readiness or authorize customer release.
+ForgeDITA is in active beta for controlled evaluation. The revised guided evaluation was deployed to the hosted beta environment on December 3. [Beta applications](https://www.forgedita.com/beta.html) opened on December 5. Applying does not grant product access: approved evaluators receive sign-in and workspace setup separately. Controlled availability is not independent customer acceptance, general availability, or production release approval.
 
 ## Current Claims
 
-The current public claim boundary is maintained in the [Public Conformance Statement](docs/conformance/public-conformance-statement.md). Beta implementation includes native repository objects, repository and content APIs, validation coordination, graph extraction and contextual resolution, baseline and release operations, queued preview and publish jobs, package-registry operations, workflow APIs, webhooks, search, bulk import, capability discovery, a client-facing web UI, and an Oxygen add-on package. Manual Oxygen UX acceptance for the frozen 0.3.98 package and browser application acceptance at the agreed scope are complete; package promotion and overall release-candidate acceptance remain separate decisions.
+The current public claim boundary is maintained in the [Public Conformance Statement](docs/conformance/public-conformance-statement.md). Beta implementation includes native repository objects, repository and content APIs, validation coordination, graph extraction and contextual resolution, baseline and release operations, queued preview and publish jobs, package-registry operations, workflow APIs, webhooks, search, bulk import, capability discovery, a client-facing web UI, and Oxygen add-on packages. Completed browser and Oxygen checks retain their tested scope; they do not qualify every browser, add-on version, or authoring workflow.
 
 ## Completed Beta Foundations
 
@@ -23,41 +23,37 @@ The following implemented foundations retain their existing beta evidence and ac
 - size-aware bulk import with dry-run analysis and post-import graph prompts
 - generated conformance statement and evidence publication
 
-## Latest Technical Evidence And Acceptance Boundary
+## Technical Evidence and Acceptance Boundary
 
-Implementation CI run `40809721638`, candidate `4426d2cfb810361c6b96f4a2bced7eb050a3fc18`, completed successfully on October 29 UTC (October 28 EDT). Its latest attempt reports:
+The integrated CI and conformance-publication gate (`R-264`) is closed for its tested scope. It did not close the overall beta release-candidate gate (`R-053`), which remains open. Acceptance of conformance publication does not expand the feature claims in the public statement.
 
-| Executed job | Result |
+Implementation CI run `46289841298` at source `134de04e8` passed all six jobs that ran:
+
+| Job | Result |
 |---|---|
-| Core regression and frontend build | Success |
-| Admin Portal production-shaped browser acceptance | Success |
-| Postgres P0 smoke, including lease regression | Success |
-| Postgres provider documentation acceptance | Success on attempt 2; attempt 1 failed |
-| Deployment contract | Success |
-| Conformance publication | Success |
-| Hosted IdP smoke | Skipped; no hosted IdP pass claimed |
+| Core regression and frontend build | Passed |
+| Admin Portal production-shaped browser acceptance | Passed |
+| Postgres P0 smoke | Passed |
+| Postgres provider documentation acceptance | Passed |
+| Deployment contract | Passed |
+| Conformance publication | Passed |
+| Hosted identity-provider smoke | Skipped |
 
-The run and artifacts are in the private implementation repository. These are CI job outcomes, not an independent review of every artifact or a formal QA closeout. Earlier failed attempts remain historical evidence. This update does not promote or replace the public conformance matrix with new feature claims.
-
-The latest committed QA handoff still records security/conformance acceptance as **NO-GO**, with integrated-evidence acceptance (`R-264`) and the overall beta release-candidate gate (`R-053`) open. The later successful CI run supplies new evidence for QA to assess; no subsequent documented QA acceptance closing those gates was found as of this review. Completed browser and Oxygen acceptance retains its actual scope.
+The run and artifacts are in the private implementation repository. This run supports the tested source; it is not a CI result for the December 3 hosted deployment or a formal release decision. Earlier failures remain part of the evidence record. Access for an existing account was verified separately; that does not verify first-time hosted onboarding.
 
 ## Remaining Release-Candidate Acceptance
 
-- QA review and acceptance of the integrated CI artifacts and release-profile security/conformance conclusions
-- deployment/runbook and representative-workload performance acceptance
-- independent customer onboarding, usable evaluation deployment, and candidate-specific release notes and limitations
-- consolidated QA recommendation and the product owner's beta-candidate/release decision
+- Independent customer onboarding and pilot acceptance. First-time hosted invitations, first-sign-in multi-factor authentication, and expired-invitation resend are not yet verified.
+- Deployment and operating-procedure acceptance beyond the controlled environment, and performance verification on representative workloads. Focused operational checks and approved performance targets do not establish production capacity or service-level guarantees.
+- Final candidate-specific QA review, including security and conformance evidence, release notes and limitations, and the product owner's release decision.
 
-These are the existing release requirements, not new gates. CI success alone does not establish their completion.
-
-## Continuing Beta Limits And Evaluation Work
+## Continuing Beta Limits and Evaluation Work
 
 - deeper contextual DITA scope, filtering, subject-scheme, and specialization coverage
 - representative-corpus scale and search relevance evidence
 - broader sanitized migration packages and interoperability fixtures
-- hosted identity-provider evidence; the current CI smoke was skipped
 - broader cloud-provider repeatability and deployment-specific sandbox evidence
-- conformance, accessibility, performance, and adversarial QA within the agreed beta scope
+- accessibility checks, including assistive-technology verification, and adversarial QA within the agreed beta scope
 
 ## Explicitly Not Claimed
 
@@ -73,4 +69,3 @@ These are the existing release requirements, not new gates. CI success alone doe
 Architecture documents describe the intended operating model. They are design contracts and review material, not proof that every described behavior is currently implemented.
 
 Beta status means the product is available for controlled evaluation. It does not mean completed release-candidate acceptance, general availability, production release approval, independent security certification, or complete DITA 1.3 conformance.
-
